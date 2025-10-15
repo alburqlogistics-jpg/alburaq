@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Al Buraq Logistics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Admin Navigation -->
+    <nav class="admin-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.png" alt="Buraq Logistics Logo" class="logo-image">
+                <div class="logo-text-container">
+                    <span class="logo-text">Al Buraq Logistics</span>
+                    <span class="admin-text">ADMIN</span>
+                </div>
+            </div>
+            <div class="admin-actions">
+                <button class="btn-secondary" onclick="exportData()">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+                <button class="btn-primary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <ul class="sidebar-menu">
+                <li class="active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li data-tab="loads">
+                    <i class="fas fa-boxes"></i>
+                    <span>Load Management</span>
+                </li>
+                <li data-tab="drivers">
+                    <i class="fas fa-users"></i>
+                    <span>Driver Management</span>
+                </li>
+                <li data-tab="assignments">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </li>
+                <li data-tab="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-header">
+                    <h1>Dashboard Overview</h1>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalLoads">0</h3>
+                                <p>Total Loads</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalDrivers">0</h3>
+                                <p>Active Drivers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="pendingLoads">0</h3>
+                                <p>Pending Loads</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="completedLoads">0</h3>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div id="recentActivity" class="activity-list">
+                            <!-- Activity items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loads Tab -->
+            <div id="loads" class="tab-content">
+                <div class="section-header">
+                    <h1>Load Management</h1>
+                    <button class="btn-primary" onclick="openAddLoadModal()">
+                        <i class="fas fa-plus"></i> Add New Load
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <select id="loadStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="assigned">Assigned</option>
+                        <option value="in-transit">In Transit</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <input type="text" id="loadSearch" placeholder="Search loads...">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Pickup</th>
+                                <th>Delivery</th>
+                                <th>Type</th>
+                                <th>Weight</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Driver</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loadsTableBody">
+                            <!-- Load data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Drivers Tab -->
+            <div id="drivers" class="tab-content">
+                <div class="section-header">
+                    <h1>Driver Management</h1>
+                    <button class="btn-primary" onclick="openAddDriverModal()">
+                        <i class="fas fa-plus"></i> Add New Driver
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <select id="driverStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="busy">Busy</option>
+                    </select>
+                    <input type="text" id="driverSearch" placeholder="Search drivers...">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Vehicle Type</th>
+                                <th>Areas Covered</th>
+                                <th>CS Fleet #</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="driversTableBody">
+                            <!-- Driver data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Assignments Tab -->
+            <div id="assignments" class="tab-content">
+                <div class="section-header">
+                    <h1>Load Assignments</h1>
+                </div>
+
+                <div class="assignments-grid">
+                    <div class="pending-loads">
+                        <h3>Pending Loads</h3>
+                        <div id="pendingLoadsList" class="loads-list">
+                            <!-- Pending loads will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="available-drivers">
+                        <h3>Available Drivers</h3>
+                        <div id="availableDriversList" class="drivers-list">
+                            <!-- Available drivers will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics" class="tab-content">
+                <div class="section-header">
+                    <h1>Analytics & Reports</h1>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Loads by Status</h3>
+                        <canvas id="loadsChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Monthly Performance</h3>
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="reports-section">
+                    <h3>Generate Reports</h3>
+                    <div class="report-buttons">
+                        <button class="btn-secondary" onclick="generateReport('loads')">
+                            <i class="fas fa-file-alt"></i> Load Report
+                        </button>
+                        <button class="btn-secondary" onclick="generateReport('drivers')">
+                            <i class="fas fa-users"></i> Driver Report
+                        </button>
+                        <button class="btn-secondary" onclick="generateReport('financial')">
+                            <i class="fas fa-pound-sign"></i> Financial Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Load Modal -->
+    <div id="addLoadModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddLoadModal()">&times;</span>
+            <h2>Add New Load</h2>
+            <form id="addLoadForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pickup Location</label>
+                        <input type="text" id="adminPickupLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Location</label>
+                        <input type="text" id="adminDeliveryLocation" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Load Type</label>
+                        <select id="adminLoadType" required>
+                            <option value="">Select Load Type</option>
+                            <option value="general">General Freight</option>
+                            <option value="refrigerated">Refrigerated</option>
+                            <option value="hazardous">Hazardous Materials</option>
+                            <option value="oversized">Oversized Load</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="adminWeight" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pickup Date</label>
+                        <input type="date" id="adminPickupDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <select id="adminPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Special Instructions</label>
+                    <textarea id="adminInstructions" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add Load</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Driver Modal -->
+    <div id="addDriverModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddDriverModal()">&times;</span>
+            <h2>Add New Driver</h2>
+            <form id="addDriverForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="adminDriverName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="adminDriverPhone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="adminDriverEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Type</label>
+                        <select id="adminVehicleType" required>
+                            <option value="">Select Vehicle Type</option>
+                            <option value="van">Van</option>
+                            <option value="truck">Truck</option>
+                            <option value="articulated">Articulated Lorry</option>
+                            <option value="refrigerated">Refrigerated Vehicle</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>License Number</label>
+                        <input type="text" id="adminLicenseNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CS Fleet Membership Number</label>
+                        <input type="text" id="adminCsFleetNumber" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Areas Covered</label>
+                    <input type="text" id="adminAreasCovered" placeholder="e.g., London, Manchester, Birmingham" required>
+                </div>
+                <button type="submit" class="btn-primary">Add Driver</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Assignment Modal -->
+    <div id="assignmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAssignmentModal()">&times;</span>
+            <h2>Assign Load to Driver</h2>
+            <div id="assignmentContent">
+                <!-- Assignment content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin-script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

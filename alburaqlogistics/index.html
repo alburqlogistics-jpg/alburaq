@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Buraq Logistics Nationwide - UK Logistics Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.png" alt="Buraq Logistics Logo" class="logo-image">
+                <span class="logo-text">Al Buraq Logistics</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#drivers">For Drivers</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://chat.whatsapp.com/FecrPnh5LnzCskYil9z4mY?mode=wwt" target="_blank" class="whatsapp-btn">Join WhatsApp</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Background Video -->
+        <div class="hero-video">
+            <video autoplay muted loop playsinline>
+                <source src="hero-video.mp4" type="video/mp4">
+                <!-- Fallback for browsers that don't support video -->
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>Nationwide Logistics Solutions Across the UK</h1>
+            <p>Connecting businesses with reliable drivers through our network of professional logistics partners</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="openBookingModal()">Book a Load</button>
+                <button class="btn-secondary" onclick="scrollToSection('drivers')">Join as Driver</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="logo.png" alt="Buraq Logistics Logo" class="hero-logo-image">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Express Delivery</h3>
+                    <p>Fast and reliable delivery services across the UK</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-warehouse"></i>
+                    <h3>Warehouse Management</h3>
+                    <p>Comprehensive warehouse and storage solutions</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-route"></i>
+                    <h3>Route Optimization</h3>
+                    <p>Efficient route planning for cost-effective deliveries</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Real-time Tracking</h3>
+                    <p>Track your shipments in real-time with our advanced system</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Driver Section -->
+    <section id="drivers" class="drivers">
+        <div class="container">
+            <h2>Join Our Driver Network</h2>
+            <div class="driver-content">
+                <div class="driver-info">
+                    <h3>Why Join Al Buraq Logistics?</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Access to loads across the entire UK</li>
+                        <li><i class="fas fa-check"></i> Competitive rates and timely payments</li>
+                        <li><i class="fas fa-check"></i> WhatsApp and Instagram group access</li>
+                        <li><i class="fas fa-check"></i> CS Fleet membership benefits</li>
+                        <li><i class="fas fa-check"></i> 24/7 support and assistance</li>
+                    </ul>
+                    <button class="btn-primary" onclick="openDriverModal()">Register as Driver</button>
+                </div>
+                <div class="driver-image">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp Groups</h4>
+                            <p>Join our driver WhatsApp groups for load updates</p>
+                            <a href="https://chat.whatsapp.com/FecrPnh5LnzCskYil9z4mY?mode=wwt" target="_blank" class="whatsapp-link">Join WhatsApp Group</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p>Follow us for company updates and driver community</p>
+                            <a href="#" class="instagram-link">Follow on Instagram</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-telegram"></i>
+                        <div>
+                            <h4>Telegram</h4>
+                            <p>Contact us via Telegram for quick support</p>
+                            <a href="#" class="telegram-link">Contact via Telegram</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="tel" placeholder="Your Phone" required>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Al Buraq Logistics</h3>
+                    <p>Nationwide logistics solutions across the UK</p>
+                    <div class="social-links">
+                        <a href="https://chat.whatsapp.com/FecrPnh5LnzCskYil9z4mY?mode=wwt" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#drivers">For Drivers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Express Delivery</a></li>
+                        <li><a href="#">Warehouse Management</a></li>
+                        <li><a href="#">Route Optimization</a></li>
+                        <li><a href="#">Real-time Tracking</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Al Buraq Logistics Nationwide. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Book a Load</h2>
+            <form id="bookingForm" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <div style="display: none;">
+                    <input name="bot-field" />
+                    <input name="form-name" value="booking" />
+                </div>
+                <div class="form-group">
+                    <label>Pickup Location</label>
+                    <input type="text" id="pickupLocation" name="pickup-location" required>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Location</label>
+                    <input type="text" id="deliveryLocation" name="delivery-location" required>
+                </div>
+                <div class="form-group">
+                    <label>Load Type</label>
+                    <select id="loadType" name="load-type" required>
+                        <option value="">Select Load Type</option>
+                        <option value="general">General Freight</option>
+                        <option value="refrigerated">Refrigerated</option>
+                        <option value="hazardous">Hazardous Materials</option>
+                        <option value="oversized">Oversized Load</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="weight" name="weight" required>
+                </div>
+                <div class="form-group">
+                    <label>Pickup Date</label>
+                    <input type="date" id="pickupDate" name="pickup-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Special Instructions</label>
+                    <textarea id="instructions" name="instructions" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit Load Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Driver Registration Modal -->
+    <div id="driverModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDriverModal()">&times;</span>
+            <h2>Register as Driver</h2>
+            <form id="driverForm" name="driver" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <div style="display: none;">
+                    <input name="bot-field" />
+                    <input name="form-name" value="driver" />
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="driverName" name="driver-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="driverEmail" name="driver-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="driverPhone" name="driver-phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Type</label>
+                    <select id="vehicleType" name="vehicle-type" required>
+                        <option value="">Select Vehicle Type</option>
+                        <option value="van">Van</option>
+                        <option value="truck">Truck</option>
+                        <option value="articulated">Articulated Lorry</option>
+                        <option value="refrigerated">Refrigerated Vehicle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>License Number</label>
+                    <input type="text" id="licenseNumber" name="license-number" required>
+                </div>
+                <div class="form-group">
+                    <label>Areas Covered</label>
+                    <input type="text" id="areasCovered" name="areas-covered" placeholder="e.g., London, Manchester, Birmingham" required>
+                </div>
+                <div class="form-group">
+                    <label>CS Fleet Membership Number</label>
+                    <input type="text" id="csFleetNumber" name="cs-fleet-number" required>
+                </div>
+                <div class="form-note">
+                    <p><i class="fas fa-info-circle"></i> After registration, you'll be added to our WhatsApp group for load updates and communication.</p>
+                </div>
+                <button type="submit" class="btn-primary">Register Driver</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
